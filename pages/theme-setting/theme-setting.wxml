@@ -1,0 +1,91 @@
+<view class="container">
+  <view class="form-section card">
+    <view class="form-item">
+      <text class="label">📚 学习主题</text>
+      <input 
+        class="input" 
+        placeholder="输入你想学习的主题，如：JavaScript、历史、数学..." 
+        value="{{subject}}"
+        bindinput="onSubjectInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">⚡ 推荐主题</text>
+      <view class="theme-tags">
+        <text 
+          class="tag {{subject === item ? 'active' : ''}}" 
+          wx:for="{{quickThemes}}" 
+          wx:key="*this" 
+          bindtap="selectTheme" 
+          data-theme="{{item}}"
+        >{{item}}</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">🎯 题目数量</text>
+      <view class="count-selector">
+        <button 
+          class="count-btn {{questionCount === 5 ? 'active' : ''}}" 
+          bindtap="selectCount" 
+          data-count="5"
+        >5题</button>
+        <button 
+          class="count-btn {{questionCount === 10 ? 'active' : ''}}" 
+          bindtap="selectCount" 
+          data-count="10"
+        >10题</button>
+        <button 
+          class="count-btn {{questionCount === 20 ? 'active' : ''}}" 
+          bindtap="selectCount" 
+          data-count="20"
+        >20题</button>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">📊 难度等级</text>
+      <view class="difficulty-selector">
+        <view 
+          class="difficulty-item {{difficulty === 'easy' ? 'active' : ''}}" 
+          bindtap="selectDifficulty" 
+          data-difficulty="easy"
+        >
+          <text class="diff-icon">🌱</text>
+          <text class="diff-name">简单</text>
+        </view>
+        <view 
+          class="difficulty-item {{difficulty === 'medium' ? 'active' : ''}}" 
+          bindtap="selectDifficulty" 
+          data-difficulty="medium"
+        >
+          <text class="diff-icon">📖</text>
+          <text class="diff-name">中等</text>
+        </view>
+        <view 
+          class="difficulty-item {{difficulty === 'hard' ? 'active' : ''}}" 
+          bindtap="selectDifficulty" 
+          data-difficulty="hard"
+        >
+          <text class="diff-icon">🔥</text>
+          <text class="diff-name">困难</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="button-section">
+    <button 
+      class="start-btn" 
+      bindtap="startQuiz"
+      disabled="{{!subject || loading}}"
+    >
+      {{loading ? '生成题目中...' : '🚀 开始闯关'}}
+    </button>
+  </view>
+
+  <view class="tips">
+    <text class="tips-text">💡 提示：AI会为你生成有趣的知识问答卡片</text>
+  </view>
+</view>

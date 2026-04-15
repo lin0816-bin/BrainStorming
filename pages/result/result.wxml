@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="result-header">
+    <text class="hero-icon">{{heroInfo.icon}}</text>
+    <view class="result-title">
+      <text class="hero-title">{{heroInfo.title}}</text>
+      <text class="result-subtitle">恭喜完成答题！</text>
+    </view>
+  </view>
+
+  <view class="score-card card">
+    <view class="score-main">
+      <text class="score-value">{{score}}</text>
+      <text class="score-separator">/</text>
+      <text class="score-total">{{total}}</text>
+    </view>
+    <view class="score-detail">
+      <view class="score-item">
+        <text class="score-percent">{{percent}}%</text>
+        <text class="score-label">正确率</text>
+      </view>
+      <view class="score-item">
+        <text class="score-percent">{{durationText}}</text>
+        <text class="score-label">用时</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="review-section">
+    <view class="section-header">
+      <text class="section-title">📝 答题回顾</text>
+    </view>
+    <view class="review-list">
+      <view 
+        class="review-item {{item.isCorrect ? 'correct' : 'wrong'}}" 
+        wx:for="{{reviewList}}" 
+        wx:key="index"
+        bindtap="toggleExpand"
+        data-index="{{index}}"
+      >
+        <view class="review-top">
+          <view class="review-status">
+            <text class="status-icon">{{item.isCorrect ? '✓' : '✗'}}</text>
+            <text class="status-text">{{item.isCorrect ? '正确' : '错误'}}</text>
+          </view>
+          <text class="review-num">第{{index + 1}}题</text>
+        </view>
+        <text class="review-question">{{item.question}}</text>
+        <view class="review-expand" wx:if="{{item.expanded}}">
+          <view class="review-answer">
+            <text class="answer-label">正确答案：</text>
+            <text class="answer-text">{{String.fromCharCode(65 + item.answerIndex)}}. {{item.correctAnswer}}</text>
+          </view>
+          <view class="review-explanation">
+            <text class="explanation-label">解析：</text>
+            <text class="explanation-text">{{item.explanation}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="button-group">
+    <button class="btn-secondary" bindtap="changeTheme">🔄 换个主题</button>
+    <button class="btn-primary" bindtap="tryAgain">🎯 再来一次</button>
+  </view>
+
+  <button class="share-btn" open-type="share">
+    📤 分享给好友
+  </button>
+</view>

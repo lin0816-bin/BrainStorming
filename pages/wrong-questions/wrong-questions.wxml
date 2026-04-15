@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="header" wx:if="{{wrongQuestions.length > 0}}">
+    <view class="header-info">
+      <text class="header-count">{{wrongQuestions.length}}</text>
+      <text class="header-label">道错题</text>
+    </view>
+    <button class="practice-btn" bindtap="startPractice">重新练习 🎯</button>
+  </view>
+
+  <view class="empty-state" wx:if="{{wrongQuestions.length === 0}}">
+    <text class="empty-icon">🎉</text>
+    <text class="empty-title">太棒了！</text>
+    <text class="empty-desc">你还没有错题记录</text>
+    <button class="go-study-btn" bindtap="goStudy">去学习 📚</button>
+  </view>
+
+  <view class="question-list" wx:if="{{wrongQuestions.length > 0}}">
+    <view 
+      class="question-item" 
+      wx:for="{{wrongQuestions}}" 
+      wx:key="id"
+    >
+      <view class="question-header">
+        <text class="question-subject">{{item.subject || '错题'}}</text>
+        <text class="question-date">{{item.dateText}}</text>
+      </view>
+      <text class="question-text">{{item.question}}</text>
+      
+      <view class="options-list">
+        <view 
+          class="option-item {{index === item.answer ? 'correct' : ''}}" 
+          wx:for="{{item.options}}" 
+          wx:for-item="option" 
+          wx:for-index="optIndex" 
+          wx:key="optIndex"
+        >
+          <text class="option-letter">{{String.fromCharCode(65 + optIndex)}}</text>
+          <text class="option-text">{{option}}</text>
+          <view class="option-mark" wx:if="{{optIndex === item.answer}}">✓</view>
+        </view>
+      </view>
+
+      <view class="explanation-box">
+        <text class="explanation-label">💡 解析：</text>
+        <text class="explanation-text">{{item.explanation}}</text>
+      </view>
+
+      <view class="question-actions">
+        <button class="action-btn remove-btn" bindtap="removeQuestion" data-id="{{item.id}}">
+          移除
+        </button>
+        <button class="action-btn review-btn" bindtap="reviewQuestion" data-item="{{item}}">
+          标记已掌握
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="clear-all" wx:if="{{wrongQuestions.length > 0}}">
+    <button class="clear-btn" bindtap="clearAll">清空错题本</button>
+  </view>
+</view>

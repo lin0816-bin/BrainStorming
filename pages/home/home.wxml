@@ -1,0 +1,86 @@
+<view class="container">
+  <view class="header">
+    <view class="user-info" wx:if="{{userInfo}}" bindtap="goToProfile">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/assets/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-detail">
+        <text class="nickname">{{userInfo.nickName || '学习英雄'}}</text>
+        <text class="user-desc">今日已答题 {{todayCount}} 题</text>
+      </view>
+    </view>
+    <view class="user-info login-btn" wx:else bindtap="getUserInfo">
+      <view class="avatar-placeholder">👤</view>
+      <text class="login-text">点击登录</text>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="stat-card">
+      <text class="stat-value">{{totalQuestions}}</text>
+      <text class="stat-label">累计答题</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{correctRate}}%</text>
+      <text class="stat-label">正确率</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{studyDays}}</text>
+      <text class="stat-label">学习天数</text>
+    </view>
+  </view>
+
+  <view class="hero-banner">
+    <view class="banner-content">
+      <text class="banner-icon">🦸</text>
+      <view class="banner-text">
+        <text class="banner-title">开启学习之旅</text>
+        <text class="banner-subtitle">AI智能出题，闯关模式更有趣</text>
+      </view>
+    </view>
+    <button class="start-btn" bindtap="quickStart">快速开始 🚀</button>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">🔥 热门主题</text>
+      <text class="section-more" bindtap="goToThemeSetting">更多 →</text>
+    </view>
+    <view class="theme-grid">
+      <view class="theme-item" wx:for="{{hotThemes}}" wx:key="name" bindtap="selectTheme" data-theme="{{item.name}}">
+        <text class="theme-icon">{{item.icon}}</text>
+        <text class="theme-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{recentHistory.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">📚 最近学习</text>
+    </view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{recentHistory}}" wx:key="id" bindtap="reviewHistory" data-item="{{item}}">
+        <view class="history-left">
+          <text class="history-subject">{{item.subject}}</text>
+          <text class="history-time">{{item.dateText}}</text>
+        </view>
+        <view class="history-right">
+          <text class="history-score">{{item.correct}}/{{item.total}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{newAchievements.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">🏆 最新成就</text>
+    </view>
+    <view class="achievement-list">
+      <view class="achievement-item" wx:for="{{newAchievements}}" wx:key="id">
+        <text class="achievement-icon">{{item.icon}}</text>
+        <view class="achievement-info">
+          <text class="achievement-name">{{item.name}}</text>
+          <text class="achievement-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

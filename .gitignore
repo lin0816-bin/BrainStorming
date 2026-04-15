@@ -1,0 +1,20 @@
+# 微信小程序
+node_modules/
+miniprogram_npm/
+.DS_Store
+*.log
+
+# 后端
+server/node_modules/
+server/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.tmp
+*.temp

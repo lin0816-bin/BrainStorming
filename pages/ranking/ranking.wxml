@@ -1,0 +1,72 @@
+<view class="container">
+  <view class="ranking-header">
+    <view class="header-tabs">
+      <view 
+        class="tab-item {{activeTab === 'total' ? 'active' : ''}}" 
+        bindtap="switchTab" 
+        data-tab="total"
+      >
+        总榜
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'week' ? 'active' : ''}}" 
+        bindtap="switchTab" 
+        data-tab="week"
+      >
+        周榜
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'day' ? 'active' : ''}}" 
+        bindtap="switchTab" 
+        data-tab="day"
+      >
+        日榜
+      </view>
+    </view>
+  </view>
+
+  <view class="top-three">
+    <view class="top-item rank-2" wx:if="{{rankingList[1]}}">
+      <view class="rank-badge">2</view>
+      <image class="top-avatar" src="{{rankingList[1].avatar || '/assets/default-avatar.png'}}"></image>
+      <text class="top-name">{{rankingList[1].name}}</text>
+      <text class="top-score">{{rankingList[1].score}}分</text>
+    </view>
+    <view class="top-item rank-1" wx:if="{{rankingList[0]}}">
+      <view class="rank-badge">👑</view>
+      <image class="top-avatar" src="{{rankingList[0].avatar || '/assets/default-avatar.png'}}"></image>
+      <text class="top-name">{{rankingList[0].name}}</text>
+      <text class="top-score">{{rankingList[0].score}}分</text>
+    </view>
+    <view class="top-item rank-3" wx:if="{{rankingList[2]}}">
+      <view class="rank-badge">3</view>
+      <image class="top-avatar" src="{{rankingList[2].avatar || '/assets/default-avatar.png'}}"></image>
+      <text class="top-name">{{rankingList[2].name}}</text>
+      <text class="top-score">{{rankingList[2].score}}分</text>
+    </view>
+  </view>
+
+  <view class="ranking-list">
+    <view class="list-item" wx:for="{{rankingList}}" wx:key="id" wx:if="{{index >= 3}}">
+      <text class="list-rank">{{index + 1}}</text>
+      <image class="list-avatar" src="{{item.avatar || '/assets/default-avatar.png'}}"></image>
+      <view class="list-info">
+        <text class="list-name">{{item.name}}</text>
+        <text class="list-detail">答题 {{item.totalQuestions}} 题</text>
+      </view>
+      <text class="list-score">{{item.score}}分</text>
+    </view>
+  </view>
+
+  <view class="my-ranking" wx:if="{{myRanking}}">
+    <view class="my-card">
+      <text class="my-rank">{{myRanking.rank > 0 ? myRanking.rank : '未上榜'}}</text>
+      <image class="my-avatar" src="{{myRanking.avatar || '/assets/default-avatar.png'}}"></image>
+      <view class="my-info">
+        <text class="my-name">{{myRanking.name}}</text>
+        <text class="my-detail">我的排名</text>
+      </view>
+      <text class="my-score">{{myRanking.score}}分</text>
+    </view>
+  </view>
+</view>

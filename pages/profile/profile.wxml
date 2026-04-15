@@ -1,0 +1,94 @@
+<view class="container">
+  <view class="profile-header">
+    <view class="avatar-section" bindtap="editProfile">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/assets/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickName || '学习英雄'}}</text>
+        <text class="user-id">ID: {{userId}}</text>
+      </view>
+      <text class="edit-icon">✏️</text>
+    </view>
+    
+    <view class="vip-banner" wx:if="{{!isVip}}" bindtap="upgradeVip">
+      <text class="vip-icon">👑</text>
+      <view class="vip-text">
+        <text class="vip-title">升级VIP</text>
+        <text class="vip-desc">解锁更多功能</text>
+      </view>
+      <text class="vip-arrow">→</text>
+    </view>
+    <view class="vip-banner vip-active" wx:else>
+      <text class="vip-icon">👑</text>
+      <view class="vip-text">
+        <text class="vip-title">VIP会员</text>
+        <text class="vip-desc">已解锁全部功能</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-card">
+    <view class="stats-title">📊 学习数据</view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{totalQuestions}}</text>
+        <text class="stat-label">累计答题</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{correctRate}}%</text>
+        <text class="stat-label">正确率</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{studyDays}}</text>
+        <text class="stat-label">学习天数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="menu-item" bindtap="viewStudyReport">
+        <text class="menu-icon">📈</text>
+        <text class="menu-text">学习报告</text>
+        <text class="menu-arrow">→</text>
+      </view>
+      <view class="menu-item" bindtap="viewAchievements">
+        <text class="menu-icon">🏆</text>
+        <text class="menu-text">我的成就</text>
+        <text class="menu-arrow">→</text>
+      </view>
+      <view class="menu-item" bindtap="viewWrongQuestions">
+        <text class="menu-icon">📝</text>
+        <text class="menu-text">错题本</text>
+        <text class="menu-arrow">→</text>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-item" bindtap="shareApp">
+        <text class="menu-icon">🔗</text>
+        <text class="menu-text">分享给好友</text>
+        <text class="menu-arrow">→</text>
+      </view>
+      <view class="menu-item" bindtap="feedback">
+        <text class="menu-icon">💬</text>
+        <text class="menu-text">意见反馈</text>
+        <text class="menu-arrow">→</text>
+      </view>
+      <view class="menu-item" bindtap="about">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-text">关于我们</text>
+        <text class="menu-arrow">→</text>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-item" bindtap="openSettings">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">→</text>
+      </view>
+    </view>
+  </view>
+</view>

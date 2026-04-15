@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="stats-grid">
+    <view class="stat-card" bindtap="viewHistory">
+      <text class="stat-icon">📚</text>
+      <text class="stat-value">{{studyHistory.length}}</text>
+      <text class="stat-label">学习记录</text>
+    </view>
+    <view class="stat-card" bindtap="viewAchievements">
+      <text class="stat-icon">🏆</text>
+      <text class="stat-value">{{achievements.length}}</text>
+      <text class="stat-label">获得成就</text>
+    </view>
+    <view class="stat-card" bindtap="viewWrongQuestions">
+      <text class="stat-icon">📝</text>
+      <text class="stat-value">{{wrongQuestions.length}}</text>
+      <text class="stat-label">错题数量</text>
+    </view>
+    <view class="stat-card" bindtap="viewReport">
+      <text class="stat-icon">📊</text>
+      <text class="stat-value">{{studyDays}}</text>
+      <text class="stat-label">学习天数</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">📜 最近学习</text>
+      <text class="section-more" bindtap="viewAllHistory">查看全部 →</text>
+    </view>
+    <view class="history-list" wx:if="{{recentHistory.length > 0}}">
+      <view class="history-item" wx:for="{{recentHistory}}" wx:key="id">
+        <view class="history-left">
+          <text class="history-subject">{{item.subject}}</text>
+          <text class="history-time">{{item.dateText}} · {{item.durationText}}</text>
+        </view>
+        <view class="history-right">
+          <text class="history-score">{{item.correct}}/{{item.total}}</text>
+          <view class="score-bar">
+            <view class="score-fill" style="width: {{item.percent}}%"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📖</text>
+      <text class="empty-text">还没有学习记录</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{recentAchievements.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">⭐ 最新成就</text>
+      <text class="section-more" bindtap="viewAllAchievements">查看全部 →</text>
+    </view>
+    <view class="achievement-grid">
+      <view class="achievement-item" wx:for="{{recentAchievements}}" wx:key="id">
+        <text class="achievement-icon">{{item.icon}}</text>
+        <text class="achievement-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-item" bindtap="viewWrongQuestions">
+      <text class="action-icon">✏️</text>
+      <text class="action-name">错题本</text>
+    </view>
+    <view class="action-item" bindtap="startPractice">
+      <text class="action-icon">🎯</text>
+      <text class="action-name">开始练习</text>
+    </view>
+    <view class="action-item" bindtap="viewReport">
+      <text class="action-icon">📈</text>
+      <text class="action-name">学习报告</text>
+    </view>
+    <view class="action-item" bindtap="shareApp">
+      <text class="action-icon">🔗</text>
+      <text class="action-name">分享好友</text>
+    </view>
+  </view>
+</view>

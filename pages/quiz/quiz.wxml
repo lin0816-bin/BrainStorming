@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="progress-bar">
+    <view class="progress-text">
+      <text class="current">{{currentIndex + 1}}</text>
+      <text class="separator">/</text>
+      <text class="total">{{totalCount}}</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+    <view class="score-display">
+      <text class="score-label">得分</text>
+      <text class="score-value">{{score}}</text>
+    </view>
+  </view>
+
+  <view class="timer" wx:if="{{showTimer}}">
+    <text class="timer-icon">⏱️</text>
+    <text class="timer-text">{{timeText}}</text>
+  </view>
+
+  <view class="question-card card">
+    <view class="card-header">
+      <text class="subject-tag">{{subject}}</text>
+      <text class="question-number">第{{currentIndex + 1}}题</text>
+    </view>
+    <text class="question-text">{{currentQuestion.question}}</text>
+  </view>
+
+  <view class="options-container">
+    <view 
+      class="option-item {{optionStatus[index]}}" 
+      wx:for="{{currentQuestion.options}}" 
+      wx:key="*this"
+      bindtap="selectOption"
+      data-index="{{index}}"
+    >
+      <view class="option-letter">{{String.fromCharCode(65 + index)}}</view>
+      <text class="option-text">{{item}}</text>
+      <view class="option-icon" wx:if="{{optionStatus[index] === 'correct'}}">✓</view>
+      <view class="option-icon error" wx:if="{{optionStatus[index] === 'wrong'}}">✗</view>
+    </view>
+  </view>
+
+  <view class="explanation-section" wx:if="{{showExplanation}}">
+    <view class="explanation-card">
+      <view class="explanation-header">💡 答案解析</view>
+      <text class="explanation-text">{{currentQuestion.explanation}}</text>
+    </view>
+    <button class="next-btn" bindtap="goToNext">
+      {{isLastQuestion ? '查看结果 🏆' : '下一题 →'}}
+    </button>
+  </view>
+</view>
